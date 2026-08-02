@@ -50,7 +50,7 @@ export class PostsController {
   @ApiBearerAuth()
   @ApiOperation({
     summary:
-      'Feed paginado. Filtros ?authorId e ?likedBy=me (este exige token).',
+      'Feed paginado. Filtros ?authorId, ?likedBy=me (exige token) e ?createdBy=me (ignorado se anônimo).',
   })
   @ApiOkResponse({ type: PaginatedPostsResponse })
   findFeed(@Query() query: QueryPostsDto, @CurrentUser() user?: AuthUser) {

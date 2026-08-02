@@ -164,7 +164,7 @@ Documentação completa e testável no **Swagger** (`/docs`). Resumo:
 | `GET` | `/users/me` | 🔒 | Usuário logado |
 | `PUT` | `/users/me` | 🔒 | Edita perfil (multipart, avatar) |
 | `GET` | `/users/:username` | público | Perfil público |
-| `GET` | `/posts` | opcional | Feed paginado — `?page&limit&authorId&likedBy=me` |
+| `GET` | `/posts` | opcional | Feed paginado — `?page&limit&authorId&likedBy=me&createdBy=me` |
 | `POST` | `/posts` | 🔒 | Cria post (multipart, foto) |
 | `GET` | `/posts/:id` | opcional | Post único |
 | `POST` | `/posts/:id/likes` | 🔒 | Curte (idempotente) |
@@ -174,6 +174,8 @@ Documentação completa e testável no **Swagger** (`/docs`). Resumo:
 
 > **Feed:** `GET /posts` é público (é consumido antes da auth existir, na aula 2).
 > O filtro `?likedBy=me` (aba Curtidas) é a exceção: **exige token** (401 se anônimo).
+> Já `?createdBy=me` (meus posts) é tolerante: com token filtra pelo autor logado,
+> sem token o filtro é simplesmente ignorado.
 
 #### Cadastro e login — campo único "Email ou usuário"
 

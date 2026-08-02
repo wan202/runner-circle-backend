@@ -26,7 +26,7 @@ export class PostsService {
     query: QueryPostsDto,
     currentUserId?: string,
   ): Promise<Paginated<PostResponse>> {
-    const { page, limit, authorId, likedBy } = query;
+    const { page, limit, authorId, likedBy, createdBy } = query;
 
     const qb = this.posts
       .createQueryBuilder('post')
@@ -38,6 +38,12 @@ export class PostsService {
 
     if (authorId) {
       qb.andWhere('author.id = :authorId', { authorId });
+    }
+    // Anônimo pedindo createdBy=me não tem autor pra filtrar: ignora o filtro.
+    if (createdBy === 'me' && currentUserId) {
+      qb.andWhere('author.id = :currentAuthorId', {
+        currentAuthorId: currentUserId,
+      });
     }
     if (likedBy === 'me' && currentUserId) {
       // Subquery em vez de innerJoin: mantém a query com uma linha por post,

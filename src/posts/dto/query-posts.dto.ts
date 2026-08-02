@@ -18,4 +18,13 @@ export class QueryPostsDto extends PaginationQueryDto {
   @IsOptional()
   @IsIn(['me'], { message: 'likedBy só aceita o valor "me"' })
   likedBy?: 'me';
+
+  @ApiPropertyOptional({
+    enum: ['me'],
+    description:
+      'createdBy=me → posts criados pelo usuário logado. Sem token, o filtro é ignorado.',
+  })
+  @IsOptional()
+  @IsIn(['me'], { message: 'createdBy só aceita o valor "me"' })
+  createdBy?: 'me';
 }
